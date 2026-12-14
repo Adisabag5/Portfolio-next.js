@@ -1,14 +1,18 @@
 /**
  * Privacy-friendly analytics with Umami (https://umami.is): no cookies, no
- * personal data, so no consent banner. Tracking stays off until
- * NEXT_PUBLIC_UMAMI_WEBSITE_ID is set at build time (see .env.example).
+ * personal data, so no consent banner. The website ID is public (it ships in
+ * every page), so it lives here; an environment variable can override it.
  */
-export const UMAMI_WEBSITE_ID = process.env['NEXT_PUBLIC_UMAMI_WEBSITE_ID'] ?? '';
+import { SITE_URL } from './site';
+
+/** The adisabag.vercel.app site in Umami Cloud. */
+const DEFAULT_WEBSITE_ID = '01cfb8d3-98fc-4a55-9e1f-c38362d50e3b';
+
+export const UMAMI_WEBSITE_ID = process.env['NEXT_PUBLIC_UMAMI_WEBSITE_ID'] || DEFAULT_WEBSITE_ID;
 export const UMAMI_SCRIPT_URL =
   process.env['NEXT_PUBLIC_UMAMI_SCRIPT_URL'] ?? 'https://cloud.umami.is/script.js';
-/** Only these hosts report, so local development and previews never count as visits. */
-export const UMAMI_DOMAINS =
-  process.env['NEXT_PUBLIC_UMAMI_DOMAINS'] ?? 'adisabag.dev,www.adisabag.dev';
+/** Only the site's own host reports, so local runs and preview deployments never count. */
+export const UMAMI_DOMAINS = process.env['NEXT_PUBLIC_UMAMI_DOMAINS'] ?? new URL(SITE_URL).host;
 
 export type TrackedEvent = 'cv-download' | 'contact-click' | 'outbound-click' | 'project-link';
 

@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site';
 import type { Project, UpcomingProject } from './types';
 
 export const PROJECTS: readonly Project[] = [
@@ -89,8 +90,12 @@ export const PROJECTS: readonly Project[] = [
     cover: '/projects/portfolio.jpg',
     stack: ['React', 'Next.js', 'TypeScript', 'Sass'],
     links: [
-      { label: 'View source', url: 'https://github.com/Adisabag5', icon: 'github' },
-      { label: 'Live site', url: 'https://adisabag.dev', icon: 'external-link' },
+      {
+        label: 'View source',
+        url: 'https://github.com/Adisabag5/Portfolio-next.js',
+        icon: 'github',
+      },
+      { label: 'Live site', url: SITE_URL, icon: 'external-link' },
     ],
     highlights: [
       'Every route prerendered to static HTML, with no fetch before first paint',

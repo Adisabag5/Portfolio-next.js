@@ -23,15 +23,13 @@ route focus.
 ## Analytics
 
 Privacy-friendly visit and click tracking with [Umami](https://umami.is): no cookies,
-no personal data, Do Not Track respected, so no consent banner. It is off until a site
-ID is set:
+no personal data, Do Not Track respected, so no consent banner. The Umami Cloud
+site is `adisabag.vercel.app`, and its Website ID is in `src/lib/analytics.ts` (it is
+public, since it ships in every page). See `.env.example` for overrides.
 
-1. Create a free Umami Cloud account and add the site `adisabag.dev`.
-2. Set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` in the Vercel project's environment variables
-   (and in `.env.local` to test a build locally). See `.env.example`.
-
-Only `adisabag.dev` reports, so local runs never count. Besides page views, referrers,
-country and device, these clicks are recorded as events (`src/lib/analytics.ts`):
+Only the address in `src/lib/site.ts` reports, so local runs and preview deployments
+never count. Besides page views, referrers, country and device, these clicks are
+recorded as events (`src/lib/analytics.ts`):
 
 - `cv-download` — the Download CV button
 - `contact-click` — LinkedIn, email, WhatsApp and phone links (with channel and location)

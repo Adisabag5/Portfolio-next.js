@@ -9,12 +9,13 @@ import { PointerEffects } from '@/components/pointer-effects/pointer-effects';
 import { RouteFocus } from '@/components/route-focus/route-focus';
 import { SiteNav } from '@/components/site-nav/site-nav';
 import { PROFILE } from '@/data/profile';
+import { SITE_URL } from '@/lib/site';
 import { themeBootScript } from '@/lib/theme';
 
 const HOME_TITLE = `${PROFILE.name} — ${PROFILE.title}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://adisabag.dev'),
+  metadataBase: new URL(SITE_URL),
   title: { default: HOME_TITLE, template: `%s — ${PROFILE.name}` },
   description: PROFILE.description,
   icons: {
