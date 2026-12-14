@@ -1,0 +1,42 @@
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.chip {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--logo-chip-bg);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease;
+}
+
+.icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.chip.is-text {
+  width: auto;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: var(--bg-2);
+  border-radius: var(--radius-pill);
+}
+
+.chip.is-more {
+  color: var(--lav-text);
+  background: var(--lav-soft);
+  border-color: transparent;
+}

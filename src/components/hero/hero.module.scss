@@ -1,0 +1,205 @@
+.hero {
+  position: relative;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: min(100svh, 760px);
+  padding: var(--page-top) var(--space-6) var(--space-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.hero-title {
+  font-weight: 850;
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-stretch: 112%;
+  color: var(--ink);
+}
+
+.hero-lead {
+  margin-top: 26px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  max-width: 440px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-media {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 116%;
+  height: 116%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-mint) 0%, var(--glow-sage) 55%, transparent 75%);
+}
+
+// A slow halo of coloured light orbiting behind the portrait. The ring shape is
+// masked on the inner layer and blurred on the outer one: CSS blurs before it
+// masks, so blurring the wrapper is what melts the ring's edges away.
+.hero-ring {
+  position: absolute;
+  inset: -9%;
+  z-index: 1;
+  filter: blur(28px);
+  opacity: 0.75;
+  animation: spin 28s linear infinite;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      var(--accent),
+      var(--lav-deep),
+      var(--ember),
+      var(--lav-deep),
+      var(--accent)
+    );
+    -webkit-mask: radial-gradient(
+      closest-side,
+      transparent 64%,
+      #000 78%,
+      #000 86%,
+      transparent 97%
+    );
+    mask: radial-gradient(closest-side, transparent 64%, #000 78%, #000 86%, transparent 97%);
+  }
+}
+
+.hero-avatar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: none;
+  -webkit-mask-image: radial-gradient(
+    circle closest-side at 50% 50%,
+    #000 66%,
+    rgb(0 0 0 / 70%) 84%,
+    transparent 99%
+  );
+  mask-image: radial-gradient(
+    circle closest-side at 50% 50%,
+    #000 66%,
+    rgb(0 0 0 / 70%) 84%,
+    transparent 99%
+  );
+}
+
+.tile {
+  position: absolute;
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--glass-tile-border);
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 rgb(255 255 255 / 45%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-react {
+  top: 6%;
+  left: 5%;
+
+  --rot: -9deg;
+
+  animation: floaty 5.6s ease-in-out infinite;
+}
+
+.tile-ts {
+  top: 3%;
+  right: 9%;
+
+  --rot: 8deg;
+
+  border-radius: 11px;
+  background: #3178c6;
+  color: var(--on-accent);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  animation: floaty 6.4s ease-in-out infinite 0.6s;
+}
+
+.tile-nest {
+  bottom: 9%;
+  left: 3%;
+
+  --rot: -7deg;
+
+  animation: floaty 6.9s ease-in-out infinite 1.3s;
+}
+
+.tile-node {
+  bottom: 7%;
+  right: 11%;
+
+  --rot: 9deg;
+
+  animation: floaty 6.1s ease-in-out infinite 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .hero-ring {
+    animation: none;
+  }
+}
+
+@media (width <= 860px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    text-align: center;
+    padding: var(--page-top) var(--space-4) var(--space-7);
+    min-height: auto;
+  }
+
+  .hero-lead {
+    margin-inline: auto;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  .hero-media {
+    order: -1;
+    max-width: 260px;
+  }
+}

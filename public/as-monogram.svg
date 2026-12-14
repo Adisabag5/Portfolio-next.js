@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 5.5 58 58" width="64" height="64" role="img" aria-label="Adi Sabag">
+  <defs>
+    <radialGradient id="asGreen" gradientUnits="userSpaceOnUse" cx="31" cy="44" r="44">
+      <stop offset="0" stop-color="#9BE0BE"></stop><stop offset="0.32" stop-color="#5FB68E"></stop><stop offset="1" stop-color="#2E7256"></stop>
+    </radialGradient>
+    <radialGradient id="asPurple" gradientUnits="userSpaceOnUse" cx="31" cy="44" r="44">
+      <stop offset="0" stop-color="#A38FEA"></stop><stop offset="0.32" stop-color="#6B54C4"></stop><stop offset="1" stop-color="#3E2E84"></stop>
+    </radialGradient>
+    <mask id="asWeave" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"></rect>
+      <circle cx="30.67" cy="44" r="5.5" fill="#000"></circle>
+    </mask>
+  </defs>
+  <g mask="url(#asWeave)">
+    <path d="M5 57 L20 12 L35 57" fill="none" stroke="url(#asPurple)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M12.5 34 L27.5 34" fill="none" stroke="url(#asPurple)" stroke-width="6.5" stroke-linecap="round"></path>
+  </g>
+  <path d="M49 20 C49 11 37 9 33 16 C29 23 36 28 42 31 C50 34 52 44 42 44 L24 44" fill="none" stroke="url(#asGreen)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

@@ -1,0 +1,77 @@
+.contact {
+  position: relative;
+  padding: var(--page-top) var(--space-6) var(--page-bottom);
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-title {
+  margin-top: 20px;
+  font-weight: 850;
+  font-size: clamp(48px, 8vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.contact-lead {
+  margin: 24px auto 0;
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.contact-links {
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+  margin-top: 38px;
+  flex-wrap: wrap;
+}
+
+.contact-link {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  filter: var(--shadow-icon);
+  transition:
+    transform 0.45s var(--ease-spring),
+    filter 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px) scale(1.12);
+    filter: drop-shadow(0 14px 18px color-mix(in srgb, currentcolor 40%, transparent));
+  }
+}
+
+.contact-link-linkedin {
+  color: #0a66c2;
+}
+
+.contact-link-gmail {
+  color: #ea4335;
+}
+
+.contact-link-whatsapp {
+  color: #25d366;
+}
+
+.contact-link-call {
+  color: #34c759;
+}
+
+@media (width <= 720px) {
+  .contact {
+    padding: var(--page-top) var(--space-4) var(--page-bottom);
+  }
+}

@@ -1,0 +1,106 @@
+// Line timing. The gradient starts brightening as each line lands.
+$line-duration: 1.25s;
+$line-stagger: 130ms;
+$line-delay: 80ms;
+
+.headline {
+  font-family: var(--display);
+  text-shadow: var(--title-shadow);
+}
+
+// Each line is its own mask. While its text rises, everything below the line is
+// clipped; at the end the clip opens out so shadows and glyph overhangs show whole.
+// The bottom padding keeps descenders inside the mask.
+.line {
+  display: block;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  animation: line-mask $line-duration linear both;
+  animation-delay: calc(var(--i, 0) * #{$line-stagger} + #{$line-delay});
+}
+
+.line-inner {
+  display: block;
+  transform-origin: 0 100%;
+  animation: line-rise $line-duration var(--ease-reveal) both;
+  animation-delay: calc(var(--i, 0) * #{$line-stagger} + #{$line-delay});
+}
+
+// The opening ~70% of the title. Its gradient runs dark to light, left to right.
+// Each line shows its slice of one shared gradient (--hl-size / --hl-pos, set by
+// the component), so a highlight split across lines reads as one sweep.
+.hl {
+  display: inline-block;
+  // Room for wide glyph overhangs, so the clipped gradient never cuts a letter.
+  padding: 0.06em 0.12em 0.16em 0.04em;
+  margin: -0.06em -0.12em -0.16em -0.04em;
+  background-image: linear-gradient(
+    90deg,
+    var(--hl-dark) 0%,
+    color-mix(in oklab, var(--hl-mid) var(--hl-mix), var(--hl-dark)) var(--hl-mid-at),
+    color-mix(in oklab, var(--hl-light) var(--hl-mix), var(--hl-dark)) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: var(--hl-size, 100%) 100%;
+  background-position: var(--hl-pos, 0%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  // A shadow would paint over the clipped gradient and muddy it.
+  text-shadow: none;
+  animation:
+    hl-brighten 1.9s ease-out both,
+    hl-drift 8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * #{$line-stagger} + #{$line-delay} + 420ms), 0s;
+}
+
+// Inside a <Reveal> that has not scrolled into view yet, hold the first frame.
+:global(.js [data-reveal]:not(.is-visible)) {
+  .line,
+  .line-inner,
+  .hl {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes line-rise {
+  from {
+    transform: translate3d(0, 118%, 0) rotate(2deg);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes line-mask {
+  0%,
+  88% {
+    clip-path: inset(-120px -120px 0 -120px);
+  }
+
+  100% {
+    clip-path: inset(-120px);
+  }
+}
+
+@keyframes hl-brighten {
+  from {
+    --hl-mix: 0%;
+  }
+
+  to {
+    --hl-mix: 100%;
+  }
+}
+
+@keyframes hl-drift {
+  from {
+    --hl-mid-at: 50%;
+  }
+
+  to {
+    --hl-mid-at: 70%;
+  }
+}
