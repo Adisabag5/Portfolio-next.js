@@ -3,12 +3,16 @@ import { DARK_QUERY, THEME_STORAGE_KEY, parseTheme, resolveTheme, type Theme } f
 
 const listeners = new Set<() => void>();
 
+// The visitor's choice when storage refused to keep it (P-02): it lasts for
+// this visit, and the OS setting can't take it back.
+let chosenThisVisit: Theme | null = null;
+
 function readPreference(): Theme | null {
   try {
-    return parseTheme(localStorage.getItem(THEME_STORAGE_KEY));
+    return parseTheme(localStorage.getItem(THEME_STORAGE_KEY)) ?? chosenThisVisit;
   } catch {
-    // Safari private mode rejects reads; fall back to the system preference.
-    return null;
+    // Safari private mode rejects reads: use this visit's choice, if any.
+    return chosenThisVisit;
   }
 }
 
@@ -50,8 +54,10 @@ export function getTheme(): Theme {
 export function setTheme(theme: Theme): void {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
+    chosenThisVisit = null; // stored: storage is the one place it lives
   } catch {
-    // Safari private mode rejects writes; the theme still applies for this visit.
+    // Safari private mode rejects writes: remember it for this visit only.
+    chosenThisVisit = theme;
   }
   apply(theme);
 }
