@@ -1,25 +1,6 @@
 import type { ReactElement } from 'react';
+import type { IconName } from '@/core/icon-name';
 import styles from './icon.module.scss';
-
-export type IconName =
-  | 'download'
-  | 'arrow-right'
-  | 'arrow-left'
-  | 'github'
-  | 'external-link'
-  | 'angular'
-  | 'react'
-  | 'node'
-  | 'nestjs'
-  | 'location'
-  | 'phone'
-  | 'mail'
-  | 'linkedin'
-  | 'gmail'
-  | 'whatsapp'
-  | 'phone-call'
-  | 'sun'
-  | 'moon';
 
 interface IconProps {
   readonly name: IconName;

@@ -1,0 +1,67 @@
+name: Task
+description: A unit of work that is specified enough to start on
+labels: ['ready']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For work that is ready to pick up. If the idea is still rough, use **Idea** instead —
+        it lands as `needs-spec` and nobody starts on it.
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What is true when this is done, in terms someone using the app would notice. Not the implementation.
+      placeholder: Each project page links to the next project, and the link works with the keyboard.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance checks
+      description: |
+        How we both know it works. Be specific enough to run — a status code, a response shape, a visible result.
+        Vague checks ("works correctly") are the main reason a task comes back for a second round.
+      placeholder: |
+        - /projects/umama shows a "Next project" link to /projects/beat-it
+        - The last project links back to the first
+        - Tab reaches the link and Enter opens the page
+        - An e2e covers the last-to-first case
+      value: |
+        -
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Out of scope
+      description: |
+        What not to touch. This is the field most often left blank and the one that prevents the most rework —
+        without it, adjacent code that looks improvable tends to get improved.
+      placeholder: |
+        - Don't change the project card design
+        - Don't touch the content in src/core/content
+    validations:
+      required: true
+
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Already decided
+      description: Choices that are settled, so they don't get re-opened. CLAUDE.md's "do not re-litigate" list counts automatically — this is for anything beyond it.
+      placeholder: Use the existing <Link> styles from the site nav.
+    validations:
+      required: false
+
+  - type: textarea
+    id: where
+    attributes:
+      label: Where to look
+      description: Files or areas, if you already know. Optional — it just saves a search.
+      placeholder: src/features/projects/, and the e2e in e2e/smoke.spec.ts
+    validations:
+      required: false
