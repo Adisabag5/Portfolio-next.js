@@ -87,6 +87,7 @@ h3 {
     will-change: transform;
   }
 
+  // Physical sides (UI-8): background light, not reading order.
   &::before {
     top: -30vmax;
     left: -18vmax;
@@ -106,6 +107,7 @@ h3 {
 
 // Ambient light that follows the cursor (positioned by <PointerEffects>).
 .app-light {
+  // Physical sides (UI-8): positioned in viewport pixels by <PointerEffects>.
   position: absolute;
   top: 0;
   left: 0;
@@ -151,6 +153,7 @@ main:focus {
 }
 
 .skip-link {
+  // Physical left (UI-8): centred with translate(-50%), the same in either direction.
   position: absolute;
   top: 0;
   left: 50%;

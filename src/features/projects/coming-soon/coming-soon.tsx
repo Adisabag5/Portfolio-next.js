@@ -1,6 +1,7 @@
 import { Headline } from '@/components/headline/headline';
 import { StackChips } from '@/components/stack-chips/stack-chips';
 import type { UpcomingProject } from '@/core/content/types';
+import type { CSSProperties } from 'react';
 import styles from './coming-soon.module.scss';
 
 export function ComingSoon({ projects }: { readonly projects: readonly UpcomingProject[] }) {
@@ -32,7 +33,10 @@ export function ComingSoon({ projects }: { readonly projects: readonly UpcomingP
                 aria-valuemin={0}
                 aria-valuemax={100}
               >
-                <span className={styles['upcoming-fill']} style={{ width: `${progress}%` }} />
+                <span
+                  className={styles['upcoming-fill']}
+                  style={{ '--progress': `${progress}%` } as CSSProperties}
+                />
               </div>
 
               {project.stack.length > 0 && (

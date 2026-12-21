@@ -38,7 +38,7 @@ export default function WorkPage() {
               </div>
 
               <div>
-                <h3 className={styles['role-title']}>{role.title}</h3>
+                <h2 className={styles['role-title']}>{role.title}</h2>
                 <div className={styles['role-company']}>{role.company}</div>
                 <p className={styles['role-about']}>{role.about}</p>
                 <ul className={styles['role-highlights']}>

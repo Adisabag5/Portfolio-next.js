@@ -15,7 +15,13 @@ function initials(name: string): string {
     .toUpperCase();
 }
 
-export function ProjectCard({ project }: { readonly project: Project }) {
+interface ProjectCardProps {
+  readonly project: Project;
+  /** The card title's heading level, one below the section's own heading. */
+  readonly headingLevel?: 'h2' | 'h3';
+}
+
+export function ProjectCard({ project, headingLevel: Title = 'h3' }: ProjectCardProps) {
   return (
     <Link
       className={styles['card']}
@@ -45,7 +51,7 @@ export function ProjectCard({ project }: { readonly project: Project }) {
           <span>{project.role}</span>
         </div>
 
-        <h3 className={styles['card-name']}>{project.name}</h3>
+        <Title className={styles['card-name']}>{project.name}</Title>
         <p className={styles['card-tagline']}>{project.tagline}</p>
 
         <div className={styles['card-stack']}>

@@ -23,7 +23,7 @@ export default function ProjectsPage() {
 
         <div className={styles['projects-grid']} data-stagger="">
           {PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard key={project.slug} project={project} headingLevel="h2" />
           ))}
         </div>
 

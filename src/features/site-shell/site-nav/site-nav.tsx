@@ -34,7 +34,7 @@ export function SiteNav() {
   const scrolled = useScrolled();
 
   return (
-    <nav className={`${styles['nav']} ${scrolled ? styles['is-scrolled'] : ''}`}>
+    <nav className={`${styles['nav']} ${scrolled ? styles['is-scrolled'] : ''}`} aria-label="Main">
       <div className={styles['nav-inner']}>
         <Link className={styles['brand-link']} href="/" aria-label={`${PROFILE.name} — home`}>
           <Brand />

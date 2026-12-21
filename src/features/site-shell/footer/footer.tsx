@@ -16,7 +16,7 @@ export function Footer() {
       <div className={styles['footer-top']}>
         <Brand />
 
-        <nav className={styles['footer-links']}>
+        <nav className={styles['footer-links']} aria-label="Footer">
           {PAGE_LINKS.map((link) => (
             <Link key={link.path} href={link.path}>
               {link.label}

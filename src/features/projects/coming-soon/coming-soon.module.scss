@@ -76,8 +76,10 @@
   overflow: hidden;
 }
 
+// --progress is set per project by <ComingSoon>.
 .upcoming-fill {
   display: block;
+  width: var(--progress);
   height: 100%;
   border-radius: inherit;
   background: var(--grad);
