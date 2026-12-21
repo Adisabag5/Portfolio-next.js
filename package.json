@@ -9,7 +9,7 @@
     "dev": "next dev --port 3100",
     "build": "next build",
     "start": "serve out",
-    "lint": "eslint",
+    "lint": "next typegen && eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
