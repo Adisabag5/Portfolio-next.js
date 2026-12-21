@@ -119,6 +119,8 @@ h3 {
   opacity: 0;
   transition: opacity 0.6s ease;
   will-change: transform;
+  // Centered on the cursor: <PointerEffects> sets --light-x / --light-y (P-04).
+  transform: translate3d(calc(var(--light-x, 0px) - 340px), calc(var(--light-y, 0px) - 340px), 0);
 
   &.is-on {
     opacity: 1;

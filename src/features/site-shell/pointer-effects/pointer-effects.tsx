@@ -3,13 +3,13 @@
 import { useEffect } from 'react';
 import { HYDRATED_ATTR } from '@/core/theme';
 
-const LIGHT_RADIUS = 340;
 const TILT_X = 7;
 const TILT_Y = 9;
 
 /**
  * One pointer listener for the whole site, active only with a mouse or trackpad:
- * - moves the ambient light in `.app-light` to follow the cursor,
+ * - moves the ambient light in `.app-light` to follow the cursor (through
+ *   `--light-x` / `--light-y`; the stylesheet does the transform, P-04),
  * - feeds `--mx` / `--my` to the `[data-spotlight]` element under it,
  * - tilts the `[data-tilt]` element under it (skipped when motion is reduced).
  * It also marks <html> as hydrated, which cancels the boot script's reveal failsafe.
@@ -41,7 +41,8 @@ export function PointerEffects() {
       const target = event.target instanceof Element ? event.target : null;
 
       if (light && !reduceMotion.matches) {
-        light.style.transform = `translate3d(${x - LIGHT_RADIUS}px, ${y - LIGHT_RADIUS}px, 0)`;
+        light.style.setProperty('--light-x', `${x}px`);
+        light.style.setProperty('--light-y', `${y}px`);
         light.classList.add('is-on');
       }
 
