@@ -122,3 +122,45 @@ test('analytics: the tracker is requested, but never reaches Umami (P-01)', asyn
   expect(outside.every((url) => url.startsWith('https://cloud.umami.is/'))).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('reduced motion: everything shows at once, with no delays and no tilt (P-03)', async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  // Every animated block, including ones far below the fold that were never
+  // scrolled into view, is fully shown with no delay.
+  const hidden = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger] > *')]
+      .map((el) => getComputedStyle(el))
+      .filter(
+        (style) =>
+          style.opacity !== '1' || style.animationDelay.split(', ').some((d) => d !== '0s'),
+      )
+      .map((style) => `${style.opacity} ${style.animationDelay}`),
+  );
+  expect(hidden).toEqual([]);
+
+  // Hovering a tilting card leaves it flat.
+  const card = page.locator('[data-tilt]').first();
+  await card.scrollIntoViewIfNeeded();
+  await card.hover({ position: { x: 20, y: 20 } });
+  await page.mouse.move(40, 40);
+  await card.hover({ position: { x: 30, y: 30 } });
+  expect(await card.evaluate((el) => el.style.getPropertyValue('--rx'))).toBe('');
+  expect(errors).toEqual([]);
+});
+
+test('with motion: a hovered card tilts (the reduced-motion test above means something)', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const card = page.locator('[data-tilt]').first();
+  await card.scrollIntoViewIfNeeded();
+  await card.hover({ position: { x: 20, y: 20 } });
+  await card.hover({ position: { x: 30, y: 30 } });
+  await expect.poll(() => card.evaluate((el) => el.style.getPropertyValue('--rx'))).not.toBe('');
+});
