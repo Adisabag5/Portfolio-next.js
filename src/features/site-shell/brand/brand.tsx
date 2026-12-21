@@ -1,4 +1,4 @@
-import { PROFILE } from '@/data/profile';
+import { PROFILE } from '@/core/content/profile';
 import styles from './brand.module.scss';
 
 export function Brand() {

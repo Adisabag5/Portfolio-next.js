@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Headline } from '@/components/headline/headline';
 import { Reveal } from '@/components/reveal/reveal';
-import { FACTS, ROLES } from '@/data/experience';
+import { FACTS, ROLES } from '@/core/content/experience';
 import styles from './work.module.scss';
 
 export const metadata: Metadata = { title: 'Work' };

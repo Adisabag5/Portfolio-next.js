@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Brand } from '@/components/brand/brand';
+import { Brand } from '@/features/site-shell/brand/brand';
 import { Icon } from '@/components/icon/icon';
-import { ThemeToggle } from '@/components/theme-toggle/theme-toggle';
-import { PROFILE } from '@/data/profile';
-import { useScrolled } from '@/lib/use-scrolled';
-import { track } from '@/lib/analytics';
+import { ThemeToggle } from '@/features/site-shell/theme-toggle/theme-toggle';
+import { PROFILE } from '@/core/content/profile';
+import { useScrolled } from './use-scrolled';
+import { track } from '@/core/analytics';
 import styles from './site-nav.module.scss';
 
 interface NavLink {

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { ComingSoon } from '@/components/coming-soon/coming-soon';
+import { ComingSoon } from '@/features/projects/coming-soon/coming-soon';
 import { Headline } from '@/components/headline/headline';
 import { ProjectCard } from '@/components/project-card/project-card';
 import { Reveal } from '@/components/reveal/reveal';
-import { PROJECTS, UPCOMING } from '@/data/projects';
+import { PROJECTS, UPCOMING } from '@/core/content/projects';
 import styles from './projects.module.scss';
 
 export const metadata: Metadata = { title: 'Projects' };

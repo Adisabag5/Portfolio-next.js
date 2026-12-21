@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Brand } from '@/components/brand/brand';
-import { PROFILE } from '@/data/profile';
-import { track } from '@/lib/analytics';
+import { Brand } from '@/features/site-shell/brand/brand';
+import { PROFILE } from '@/core/content/profile';
+import { track } from '@/core/analytics';
 import styles from './footer.module.scss';
 
 const PAGE_LINKS = [

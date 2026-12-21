@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import { Headline } from '@/components/headline/headline';
 import { Icon } from '@/components/icon/icon';
 import { Reveal } from '@/components/reveal/reveal';
-import { PROJECTS, logoFor, projectAfter, projectBySlug } from '@/data/projects';
-import { track } from '@/lib/analytics';
+import { PROJECTS, logoFor, projectAfter, projectBySlug } from '@/core/content/projects';
+import { track } from '@/core/analytics';
 import styles from './project-detail.module.scss';
 
 export const dynamicParams = false;

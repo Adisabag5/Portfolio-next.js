@@ -1,6 +1,6 @@
 import { Headline } from '@/components/headline/headline';
 import { StackChips } from '@/components/stack-chips/stack-chips';
-import type { UpcomingProject } from '@/data/types';
+import type { UpcomingProject } from '@/core/content/types';
 import styles from './coming-soon.module.scss';
 
 export function ComingSoon({ projects }: { readonly projects: readonly UpcomingProject[] }) {

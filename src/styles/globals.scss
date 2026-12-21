@@ -1,4 +1,4 @@
-@use '../styles/tokens';
+@use './tokens';
 
 // Registered so title gradients can animate smoothly (see <Headline>).
 @property --hl-mix {

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { StackChips } from '@/components/stack-chips/stack-chips';
-import type { Project } from '@/data/types';
+import type { Project } from '@/core/content/types';
 import styles from './project-card.module.scss';
 
 const VISIBLE_STACK = 6;

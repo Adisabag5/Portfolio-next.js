@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/lib/site';
+import { SITE_URL } from '@/core/site';
 import type { Project, UpcomingProject } from './types';
 
 export const PROJECTS: readonly Project[] = [

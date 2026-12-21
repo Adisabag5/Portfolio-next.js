@@ -1,4 +1,4 @@
-import type { IconName } from '@/components/icon/icon';
+import type { IconName } from '@/core/icon-name';
 
 export interface ProjectLink {
   readonly label: string;

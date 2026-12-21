@@ -3,7 +3,7 @@ import { Headline } from '@/components/headline/headline';
 import { Icon } from '@/components/icon/icon';
 import { ProjectCard } from '@/components/project-card/project-card';
 import { Reveal } from '@/components/reveal/reveal';
-import { FEATURED } from '@/data/projects';
+import { FEATURED } from '@/core/content/projects';
 import styles from './projects-teaser.module.scss';
 
 export function ProjectsTeaser() {

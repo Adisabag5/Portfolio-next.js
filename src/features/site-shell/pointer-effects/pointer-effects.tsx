@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { HYDRATED_ATTR } from '@/lib/theme';
+import { HYDRATED_ATTR } from '@/core/theme';
 
 const LIGHT_RADIUS = 340;
 const TILT_X = 7;

@@ -1,14 +1,11 @@
-export type Theme = 'light' | 'dark';
-
-const STORAGE_KEY = 'theme';
-const DARK_QUERY = '(prefers-color-scheme: dark)';
+import 'client-only';
+import { DARK_QUERY, THEME_STORAGE_KEY, parseTheme, resolveTheme, type Theme } from '@/core/theme';
 
 const listeners = new Set<() => void>();
 
 function readPreference(): Theme | null {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored === 'light' || stored === 'dark' ? stored : null;
+    return parseTheme(localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
     // Safari private mode rejects reads; fall back to the system preference.
     return null;
@@ -16,7 +13,7 @@ function readPreference(): Theme | null {
 }
 
 function systemTheme(): Theme {
-  return matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+  return resolveTheme(null, matchMedia(DARK_QUERY).matches);
 }
 
 function apply(theme: Theme): void {
@@ -52,28 +49,9 @@ export function getTheme(): Theme {
 
 export function setTheme(theme: Theme): void {
   try {
-    localStorage.setItem(STORAGE_KEY, theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     // Safari private mode rejects writes; the theme still applies for this visit.
   }
   apply(theme);
 }
-
-/** Runs before first paint (inlined in the document head) so there is no theme flash. */
-/** Set on <html> by <PointerEffects> (mounted in the root layout) once the app has hydrated. */
-export const HYDRATED_ATTR = 'data-hydrated';
-
-export const themeBootScript = `(function () {
-  var root = document.documentElement;
-  root.classList.add('js');
-  var stored = null;
-  try { stored = localStorage.getItem('${STORAGE_KEY}'); } catch (e) {}
-  root.dataset.theme = stored === 'light' || stored === 'dark'
-    ? stored
-    : matchMedia('${DARK_QUERY}').matches ? 'dark' : 'light';
-  // Failsafe: if the app has not hydrated in time, drop the js class so content
-  // hidden for scroll reveals is shown anyway.
-  setTimeout(function () {
-    if (!root.hasAttribute('${HYDRATED_ATTR}')) root.classList.remove('js');
-  }, 4000);
-})();`;

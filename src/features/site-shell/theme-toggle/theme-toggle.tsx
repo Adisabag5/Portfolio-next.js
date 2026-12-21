@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore } from 'react';
 import { Icon } from '@/components/icon/icon';
-import { getTheme, setTheme, subscribeTheme, type Theme } from '@/lib/theme';
+import { getTheme, setTheme, subscribeTheme } from '@/browser/theme';
+import type { Theme } from '@/core/theme';
 import styles from './theme-toggle.module.scss';
 
 const serverTheme = (): Theme | null => null;

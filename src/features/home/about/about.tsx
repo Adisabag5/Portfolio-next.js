@@ -1,9 +1,9 @@
 import { Headline } from '@/components/headline/headline';
 import { Icon } from '@/components/icon/icon';
 import { Reveal } from '@/components/reveal/reveal';
-import { CONTACT_DETAILS, PROFILE } from '@/data/profile';
-import { TOOLBOX } from '@/data/toolbox';
-import { track } from '@/lib/analytics';
+import { CONTACT_DETAILS, PROFILE } from '@/core/content/profile';
+import { TOOLBOX } from '@/core/content/toolbox';
+import { track } from '@/core/analytics';
 import styles from './about.module.scss';
 
 export function About() {
