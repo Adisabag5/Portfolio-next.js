@@ -44,6 +44,9 @@ capabilities: production
   (2026-12-21).
 - UI-10: no i18n dictionaries. A single-language (English) site: text lives in
   `src/core/content/` and in the components (2026-12-21).
+- Cache Components (`cacheComponents`) is set to `false` in `next.config.ts`: Next.js does
+  not support it with `output: 'export'`, and a static site has nothing to cache per
+  request. Revisit if the site leaves static export (2026-12-21).
 - DA-4: the optional `NEXT_PUBLIC_UMAMI_*` build-time overrides are read in
   `src/features/site-shell/analytics/analytics.tsx`. A static export has no `server/`, and
   these values are public (2026-12-21).
