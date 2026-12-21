@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test, UMAMI_SCRIPT } from './fixtures';
 
 /** Fails the test on any uncaught error or console error (e.g. a hydration mismatch). */
 function watchErrors(page: Page): string[] {
@@ -107,4 +108,17 @@ test('keyboard: skip link, then navigation moves focus to the new page', async (
   await expect(page).toHaveURL('/work');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where I’ve shipped');
   await expect(page.locator('main')).toBeFocused();
+});
+
+test('analytics: the tracker is requested, but never reaches Umami (P-01)', async ({
+  page,
+  outside,
+}) => {
+  const errors = watchErrors(page);
+  const tracker = page.waitForRequest(UMAMI_SCRIPT);
+  await page.goto('/');
+  await tracker;
+  expect(outside).toContain(UMAMI_SCRIPT);
+  expect(outside.every((url) => url.startsWith('https://cloud.umami.is/'))).toBe(true);
+  expect(errors).toEqual([]);
 });
