@@ -54,6 +54,25 @@ capabilities: production
 - CA-15: no client error tracking; only Vercel build logs.
 - CA-16: no recorded performance baseline (LCP, INP, CLS) per page.
 
+## How work arrives (same process as Pulse, set up 2026-12-21)
+
+Issues are the task queue. **Adi decides what the tasks are** — don't file issues from your
+own reading of what could be done.
+
+```
+Adi opens an issue  →  branch <type>/<issue-number>-<slug>  →  PR with "Closes #<n>"
+```
+
+- Issue forms: **Task** (outcome, acceptance checks, out of scope → `ready`) and **Idea**
+  (→ `needs-spec`). Labels: `ready`, `needs-spec`, `blocked`, `needs-adi`.
+- `main` is protected: a PR is required and CI (`check` and `e2e`) must pass. Review
+  threads must be resolved before merge. No approval is required (GitHub forbids approving
+  your own PR, and Adi is the only human here). Never push to `main` directly.
+- **Never merge a PR.** Opening it and getting CI green is where the work stops; Adi merges.
+- The PR follows `.github/pull_request_template.md`: what changed, why, what was actually
+  run (not "tested locally"), and what deserves a reviewer's attention.
+- Every PR gets a Vercel preview: check visual and header changes there before merging.
+
 ## Commands
 
 ```bash

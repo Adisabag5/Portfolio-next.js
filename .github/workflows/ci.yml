@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, format, types, unit tests, build, audit
+    name: check # required by main's branch protection: keep this name
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -27,7 +27,7 @@ jobs:
       - run: npm audit
 
   e2e:
-    name: Playwright on the production build
+    name: e2e # required by main's branch protection: keep this name
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
