@@ -10,7 +10,7 @@ import { RouteFocus } from '@/features/site-shell/route-focus/route-focus';
 import { SiteNav } from '@/features/site-shell/site-nav/site-nav';
 import { PROFILE } from '@/core/content/profile';
 import { SITE_URL } from '@/core/site';
-import { themeBootScript } from '@/core/theme';
+import { themeBootScript } from '@/browser/theme-boot';
 
 const HOME_TITLE = `${PROFILE.name} — ${PROFILE.title}`;
 

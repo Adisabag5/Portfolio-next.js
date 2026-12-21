@@ -16,19 +16,3 @@ export function parseTheme(value: string | null | undefined): Theme | null {
 export function resolveTheme(stored: Theme | null, systemPrefersDark: boolean): Theme {
   return stored ?? (systemPrefersDark ? 'dark' : 'light');
 }
-
-/** Runs before first paint (inlined in the document head) so there is no theme flash. */
-export const themeBootScript = `(function () {
-  var root = document.documentElement;
-  root.classList.add('js');
-  var stored = null;
-  try { stored = localStorage.getItem('${THEME_STORAGE_KEY}'); } catch (e) {}
-  root.dataset.theme = stored === 'light' || stored === 'dark'
-    ? stored
-    : matchMedia('${DARK_QUERY}').matches ? 'dark' : 'light';
-  // Failsafe: if the app has not hydrated in time, drop the js class so content
-  // hidden for scroll reveals is shown anyway.
-  setTimeout(function () {
-    if (!root.hasAttribute('${HYDRATED_ATTR}')) root.classList.remove('js');
-  }, 4000);
-})();`;
