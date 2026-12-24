@@ -1,0 +1,32 @@
+.next-project {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: var(--space-8) auto 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.next-name {
+  flex: 1;
+  font-family: var(--display);
+  font-stretch: 108%;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+}

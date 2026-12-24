@@ -23,8 +23,10 @@ Playwright tests on every pull request and push to `main`.
 - `src/core/content/` — all content: `profile.ts`, `experience.ts`, `projects.ts`,
   `toolbox.ts`. Updating the CV means editing these files and replacing
   `public/Adi-Sabag-CV.pdf`.
-- `src/app/` — routes: `/`, `/work`, `/projects`, `/projects/[slug]`, `/contact`, 404. A
-  page's own styles sit next to it.
+- `src/app/` — routes: `/`, `/work`, `/projects`, `/projects/[slug]`, `/contact`, 404. The
+  pages of `/work`, `/projects` and `/contact` are still here, with their styles.
+- `src/features/project-detail/` — the page of one project: `project-detail-page.tsx` arranges
+  the parts in `components/`.
 - `src/features/home/`, `src/features/projects/` — sections of those pages.
 - `src/features/site-shell/` — nav, footer, theme toggle, theme boot script (sets the theme
   before the first paint), analytics and the other parts of the root layout.
