@@ -5,6 +5,7 @@ import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 import boundaries from 'eslint-plugin-boundaries';
 import tseslint from 'typescript-eslint';
+import { featureRules } from './eslint.features.mjs';
 
 // jsx-a11y ships inside eslint-config-next (which turns on only a few of its rules).
 // Reuse that plugin instance for the full recommended set instead of installing a
@@ -151,6 +152,9 @@ export default defineConfig([
       ],
     },
   },
+
+  // The inside of a feature: main file, private parts, forms and actions (code guide, §3 and §7).
+  ...featureRules,
 
   {
     // Static export: every image is pre-sized in /public and served as is, so
