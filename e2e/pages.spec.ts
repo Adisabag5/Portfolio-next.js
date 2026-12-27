@@ -8,15 +8,17 @@ import { expect, test } from './fixtures';
 
 const opacity = (target: Locator) => target.evaluate((el) => getComputedStyle(el).opacity);
 
-/** Every tracked link in `scope`: its event name and properties, in page order. */
+/** Every tracked link in `scope`, in page order: its event and its properties by name. */
 const trackedLinks = (scope: Locator) =>
   scope.locator('[data-umami-event]').evaluateAll((links) =>
-    links.map((link) =>
-      [...link.attributes]
-        .filter((attribute) => attribute.name.startsWith('data-umami-event'))
-        .map((attribute) => attribute.value)
-        .join(' '),
-    ),
+    links.map((link) => ({
+      event: link.getAttribute('data-umami-event'),
+      properties: Object.fromEntries(
+        [...link.attributes]
+          .filter(({ name }) => name.startsWith('data-umami-event-'))
+          .map(({ name, value }) => [name.slice('data-umami-event-'.length), value]),
+      ),
+    })),
   );
 
 const shareImage = (page: Page) => page.locator('meta[property="og:image"]').first();
@@ -51,38 +53,54 @@ test.describe('titles and share previews', () => {
 });
 
 test.describe('click names for analytics', () => {
+  test('the check sees a renamed property, and ignores the order of attributes', async ({
+    page,
+  }) => {
+    const expected = [
+      { event: 'contact-click', properties: { channel: 'gmail', location: 'contact' } },
+    ];
+    const link = (attributes: string) =>
+      page.setContent(`<main><a data-umami-event="contact-click" ${attributes}>Gmail</a></main>`);
+
+    await link('data-umami-event-location="contact" data-umami-event-channel="gmail"');
+    expect(await trackedLinks(page.getByRole('main'))).toEqual(expected);
+
+    await link('data-umami-event-target="gmail" data-umami-event-location="contact"');
+    expect(await trackedLinks(page.getByRole('main'))).not.toEqual(expected);
+  });
+
   test('contact page', async ({ page }) => {
     await page.goto('/contact');
     expect(await trackedLinks(page.getByRole('main'))).toEqual([
-      'contact-click linkedin contact',
-      'contact-click gmail contact',
-      'contact-click whatsapp contact',
-      'contact-click call contact',
+      { event: 'contact-click', properties: { channel: 'linkedin', location: 'contact' } },
+      { event: 'contact-click', properties: { channel: 'gmail', location: 'contact' } },
+      { event: 'contact-click', properties: { channel: 'whatsapp', location: 'contact' } },
+      { event: 'contact-click', properties: { channel: 'call', location: 'contact' } },
     ]);
   });
 
   test('About, on the home page', async ({ page }) => {
     await page.goto('/');
     expect(await trackedLinks(page.getByRole('main'))).toEqual([
-      'contact-click phone about',
-      'contact-click mail about',
-      'contact-click linkedin about',
+      { event: 'contact-click', properties: { channel: 'phone', location: 'about' } },
+      { event: 'contact-click', properties: { channel: 'mail', location: 'about' } },
+      { event: 'contact-click', properties: { channel: 'linkedin', location: 'about' } },
     ]);
   });
 
   test('footer', async ({ page }) => {
     await page.goto('/');
     expect(await trackedLinks(page.getByRole('contentinfo'))).toEqual([
-      'outbound-click linkedin footer',
-      'outbound-click github footer',
+      { event: 'outbound-click', properties: { target: 'linkedin', location: 'footer' } },
+      { event: 'outbound-click', properties: { target: 'github', location: 'footer' } },
     ]);
   });
 
   test('project links', async ({ page }) => {
     await page.goto('/projects/beat-it');
     expect(await trackedLinks(page.getByRole('main'))).toEqual([
-      'project-link beat-it View source',
-      'project-link beat-it Angular edition',
+      { event: 'project-link', properties: { project: 'beat-it', link: 'View source' } },
+      { event: 'project-link', properties: { project: 'beat-it', link: 'Angular edition' } },
     ]);
   });
 });
