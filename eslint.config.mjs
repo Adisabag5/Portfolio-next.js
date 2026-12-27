@@ -1,3 +1,4 @@
+import { builtinModules } from 'node:module';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
@@ -36,6 +37,23 @@ const ALL_BUT_TESTING = [
 ];
 const allowTo = (...types) => ({ to: { element: { types } } });
 
+// The architecture rules cover every source extension, so a new .js or .mts file can't
+// step around them.
+const SOURCE = '*.{js,jsx,mjs,ts,tsx,mts,cts}';
+const TESTS = '**/*.test.{ts,tsx}';
+
+// Restricted imports. ESLint keeps only the last `no-restricted-imports` that matches a
+// file, so core/ repeats the alias rule beside its own.
+const ALIAS_ACROSS_FOLDERS = {
+  regex: String.raw`^\.\.(/|$)`,
+  message: "Use the '@/' alias to import from another folder (ST-4).",
+};
+// Anchored regexes, so a local './path' or '@/core/path' is not mistaken for Node's 'path'.
+const NODE_BUILT_INS = {
+  regex: `^(node:.*|(${builtinModules.join('|')})(/.*)?)$`,
+  message: 'core/ is pure TypeScript (no Node built-ins).',
+};
+
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -59,12 +77,13 @@ export default defineConfig([
 
   // Import boundaries and no cycles (ST-1…ST-6). Tests may import anything (§3 table).
   {
-    files: ['src/**/*.{ts,tsx}'],
-    ignores: ['**/*.test.{ts,tsx}'],
+    files: [`src/**/${SOURCE}`],
+    ignores: [TESTS],
     plugins: { boundaries },
     settings: { 'boundaries/elements': ELEMENTS },
     rules: {
       'import/no-cycle': 'error',
+      'no-restricted-imports': ['error', { patterns: [ALIAS_ACROSS_FOLDERS] }],
       'boundaries/no-unknown-files': 'error',
       'boundaries/dependencies': [
         'error',
@@ -109,16 +128,18 @@ export default defineConfig([
 
   // core/ is pure TypeScript: no React, Next, I/O, window or environment (§3 table).
   {
-    files: ['src/core/**/*.ts'],
-    ignores: ['**/*.test.ts'],
+    files: [`src/core/**/${SOURCE}`],
+    ignores: [TESTS],
     rules: {
       'no-restricted-imports': [
         'error',
         {
           patterns: [
+            ALIAS_ACROSS_FOLDERS,
+            NODE_BUILT_INS,
             {
-              group: ['react', 'react-*', 'next', 'next/*', 'node:*'],
-              message: 'core/ is pure TypeScript (no React, Next or I/O).',
+              group: ['react', 'react-*', 'next', 'next/*'],
+              message: 'core/ is pure TypeScript (no React or Next).',
             },
           ],
         },
