@@ -1,4 +1,4 @@
-import type { ContactDetail } from './types';
+import type { ContactChannel, ContactDetail } from './types';
 
 export const PROFILE = {
   name: 'Adi Sabag',
@@ -22,9 +22,24 @@ export const PROFILE = {
     "Open to new full stack roles. Email is the fastest way to reach me, and I'll get back to you quickly.",
 } as const;
 
+/** About me, on the home page. */
 export const CONTACT_DETAILS: readonly ContactDetail[] = [
   { icon: 'location', label: PROFILE.location },
   { icon: 'phone', label: PROFILE.phone, href: PROFILE.phoneHref },
   { icon: 'mail', label: PROFILE.email, href: `mailto:${PROFILE.email}` },
   { icon: 'linkedin', label: 'LinkedIn', href: PROFILE.linkedin, external: true },
+];
+
+/** The contact page. */
+export const CONTACT_CHANNELS: readonly ContactChannel[] = [
+  { key: 'linkedin', name: 'LinkedIn', icon: 'linkedin', href: PROFILE.linkedin, external: true },
+  { key: 'gmail', name: 'Gmail', icon: 'gmail', href: `mailto:${PROFILE.email}` },
+  {
+    key: 'whatsapp',
+    name: 'WhatsApp',
+    icon: 'whatsapp',
+    href: PROFILE.whatsappHref,
+    external: true,
+  },
+  { key: 'call', name: 'Call', icon: 'phone-call', href: PROFILE.phoneHref },
 ];
