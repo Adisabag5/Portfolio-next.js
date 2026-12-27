@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Brand } from '@/features/site-shell/components/brand/brand';
-import { Icon } from '@/components/icon/icon';
+import { Icon } from '@/components/ui/icon/icon';
 import { ThemeToggle } from '@/features/site-shell/components/theme-toggle/theme-toggle';
 import { PROFILE } from '@/core/content/profile';
 import { useScrolled } from './use-scrolled';

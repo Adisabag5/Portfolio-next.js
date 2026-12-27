@@ -1,4 +1,4 @@
-import { Icon } from '@/components/icon/icon';
+import { Icon } from '@/components/ui/icon/icon';
 import { track } from '@/core/analytics';
 import type { ProjectLink } from '@/core/content/types';
 import styles from './project-links.module.scss';

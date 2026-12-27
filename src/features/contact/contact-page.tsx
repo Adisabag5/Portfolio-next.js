@@ -1,5 +1,5 @@
-import { Headline } from '@/components/headline/headline';
-import { Reveal } from '@/components/reveal/reveal';
+import { Headline } from '@/components/ui/headline/headline';
+import { Reveal } from '@/components/ui/reveal/reveal';
 import { CONTACT_CHANNELS, PROFILE } from '@/core/content/profile';
 import { ContactLink } from '@/features/contact/components/contact-link/contact-link';
 import styles from './contact-page.module.scss';

@@ -1,4 +1,4 @@
-import { Reveal } from '@/components/reveal/reveal';
+import { Reveal } from '@/components/ui/reveal/reveal';
 import type { ProjectSection } from '@/core/content/types';
 import styles from './project-sections.module.scss';
 

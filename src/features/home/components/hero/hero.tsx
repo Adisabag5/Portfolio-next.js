@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Headline } from '@/components/headline/headline';
-import { Icon } from '@/components/icon/icon';
-import { Reveal } from '@/components/reveal/reveal';
+import { Headline } from '@/components/ui/headline/headline';
+import { Icon } from '@/components/ui/icon/icon';
+import { Reveal } from '@/components/ui/reveal/reveal';
 import { PROFILE } from '@/core/content/profile';
 import styles from './hero.module.scss';
 

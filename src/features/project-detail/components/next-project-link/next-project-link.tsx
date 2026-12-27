@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Icon } from '@/components/icon/icon';
+import { Icon } from '@/components/ui/icon/icon';
 import type { Project } from '@/core/content/types';
 import styles from './next-project-link.module.scss';
 

@@ -1,4 +1,4 @@
-import { Headline } from '@/components/headline/headline';
+import { Headline } from '@/components/ui/headline/headline';
 import type { UpcomingProject } from '@/core/content/types';
 import { UpcomingCard } from './upcoming-card';
 import styles from './coming-soon.module.scss';

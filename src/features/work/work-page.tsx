@@ -1,5 +1,5 @@
-import { Headline } from '@/components/headline/headline';
-import { Reveal } from '@/components/reveal/reveal';
+import { Headline } from '@/components/ui/headline/headline';
+import { Reveal } from '@/components/ui/reveal/reveal';
 import { FACTS, ROLES } from '@/core/content/experience';
 import { FactList } from '@/features/work/components/fact-list/fact-list';
 import { RoleItem } from '@/features/work/components/role-item/role-item';

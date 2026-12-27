@@ -1,5 +1,5 @@
-import { Headline } from '@/components/headline/headline';
-import { Reveal } from '@/components/reveal/reveal';
+import { Headline } from '@/components/ui/headline/headline';
+import { Reveal } from '@/components/ui/reveal/reveal';
 import { CONTACT_DETAILS, PROFILE } from '@/core/content/profile';
 import { TOOLBOX } from '@/core/content/toolbox';
 import { ContactDetailItem } from './contact-detail-item';

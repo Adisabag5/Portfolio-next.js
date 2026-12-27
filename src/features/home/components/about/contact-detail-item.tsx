@@ -1,4 +1,4 @@
-import { Icon } from '@/components/icon/icon';
+import { Icon } from '@/components/ui/icon/icon';
 import { track } from '@/core/analytics';
 import type { ContactDetail } from '@/core/content/types';
 import styles from './contact-detail-item.module.scss';

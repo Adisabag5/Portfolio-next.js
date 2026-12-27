@@ -1,6 +1,6 @@
-import { Headline } from '@/components/headline/headline';
+import { Headline } from '@/components/ui/headline/headline';
 import { ProjectCard } from '@/components/project-card/project-card';
-import { Reveal } from '@/components/reveal/reveal';
+import { Reveal } from '@/components/ui/reveal/reveal';
 import { PROJECTS, UPCOMING } from '@/core/content/projects';
 import { ComingSoon } from '@/features/projects/components/coming-soon/coming-soon';
 import styles from './projects-page.module.scss';

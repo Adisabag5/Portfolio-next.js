@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { Headline } from '@/components/headline/headline';
-import { Icon } from '@/components/icon/icon';
+import { Headline } from '@/components/ui/headline/headline';
+import { Icon } from '@/components/ui/icon/icon';
 import { ProjectCard } from '@/components/project-card/project-card';
-import { Reveal } from '@/components/reveal/reveal';
+import { Reveal } from '@/components/ui/reveal/reveal';
 import { FEATURED } from '@/core/content/projects';
 import styles from './projects-teaser.module.scss';
 
