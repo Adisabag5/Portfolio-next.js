@@ -33,6 +33,13 @@ export function PointerEffects() {
       tilted = null;
     };
 
+    // A move that is still waiting for its frame must not run after the pointer has left.
+    const cancelPendingUpdate = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      last = null;
+    };
+
     const update = () => {
       frame = 0;
       const event = last;
@@ -71,6 +78,7 @@ export function PointerEffects() {
     };
 
     const onLeave = () => {
+      cancelPendingUpdate();
       resetTilt();
       light?.classList.remove('is-on');
     };
@@ -81,7 +89,7 @@ export function PointerEffects() {
     return () => {
       document.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
-      if (frame) cancelAnimationFrame(frame);
+      cancelPendingUpdate();
       resetTilt();
     };
   }, []);
