@@ -1,0 +1,33 @@
+.contact-link {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  filter: var(--shadow-icon);
+  transition:
+    transform 0.45s var(--ease-spring),
+    filter 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px) scale(1.12);
+    filter: drop-shadow(0 14px 18px color-mix(in srgb, currentcolor 40%, transparent));
+  }
+}
+
+.contact-link-linkedin {
+  color: #0a66c2;
+}
+
+.contact-link-gmail {
+  color: #ea4335;
+}
+
+.contact-link-whatsapp {
+  color: #25d366;
+}
+
+.contact-link-call {
+  color: #34c759;
+}

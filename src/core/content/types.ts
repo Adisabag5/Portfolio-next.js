@@ -57,6 +57,15 @@ export interface ContactDetail {
   readonly external?: boolean;
 }
 
+/** `key` also names the channel in analytics, so changing one splits its history. */
+export interface ContactChannel {
+  readonly key: 'linkedin' | 'gmail' | 'whatsapp' | 'call';
+  readonly name: string;
+  readonly icon: IconName;
+  readonly href: string;
+  readonly external?: boolean;
+}
+
 export interface Tool {
   readonly name: string;
   readonly logo: string;

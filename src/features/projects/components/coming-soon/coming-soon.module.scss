@@ -1,0 +1,28 @@
+.upcoming {
+  margin-top: var(--space-8);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--border);
+}
+
+.upcoming-title {
+  margin-top: var(--space-3);
+  font-weight: 850;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.upcoming-list {
+  margin-top: var(--space-6);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+}
+
+@media (width <= 560px) {
+  .upcoming-list {
+    grid-template-columns: 1fr;
+  }
+}

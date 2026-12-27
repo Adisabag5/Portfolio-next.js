@@ -1,0 +1,11 @@
+.detail {
+  position: relative;
+  display: block;
+  padding: var(--page-top) var(--space-6) var(--page-bottom);
+}
+
+@media (width <= 720px) {
+  .detail {
+    padding: var(--page-top) var(--space-4) var(--page-bottom);
+  }
+}

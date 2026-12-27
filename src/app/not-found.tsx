@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Headline } from '@/components/headline/headline';
-import { Icon } from '@/components/icon/icon';
+import { Headline } from '@/components/ui/headline/headline';
+import { Icon } from '@/components/ui/icon/icon';
 import styles from './not-found.module.scss';
 
 export const metadata: Metadata = { title: 'Page not found' };

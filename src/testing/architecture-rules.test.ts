@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 // boundaries and typed linting all apply, and nothing is written to disk.
 const CORE = 'src/core/theme.ts';
 const BROWSER = 'src/browser/theme.ts';
-const SHARED = 'src/components/icon/icon.tsx';
-const FEATURE = 'src/features/home/hero/hero.tsx';
+const SHARED = 'src/components/ui/icon/icon.tsx';
+const FEATURE = 'src/features/home/components/hero/hero.tsx';
 const ROUTE = 'src/app/page.tsx';
 const TEST_FILE = 'src/core/theme.test.ts';
 
@@ -57,18 +57,18 @@ describe('architecture lint rules', { timeout: 60_000 }, () => {
   });
 
   it.each([
-    ['a feature', 'another feature', FEATURE, '@/features/site-shell/brand/brand'],
+    ['a feature', 'another feature', FEATURE, '@/features/site-shell/components/brand/brand'],
     ['components/', 'browser/', SHARED, '@/browser/theme'],
-    ['components/', 'a feature', SHARED, '@/features/site-shell/brand/brand'],
+    ['components/', 'a feature', SHARED, '@/features/site-shell/components/brand/brand'],
     ['core/', 'browser/', CORE, '@/browser/theme'],
-    ['core/', 'components/', CORE, '@/components/icon/icon'],
+    ['core/', 'components/', CORE, '@/components/ui/icon/icon'],
   ])('%s may not import %s', async (_from, _to, file, source) => {
     expect(await brokenRules(file, source)).toEqual([BOUNDARIES]);
   });
 
   it.each([
     ['core/', CORE, '../browser/theme', [PACKAGES, BOUNDARIES]],
-    ['a feature', FEATURE, '../../../core/site', [PACKAGES]],
+    ['a feature', FEATURE, '../../../../core/site', [PACKAGES]],
   ])('%s uses the @/ alias to leave its folder (ST-4)', async (_name, file, source, rules) => {
     expect((await brokenRules(file, source)).sort()).toEqual([...rules].sort());
   });
@@ -80,8 +80,8 @@ describe('architecture lint rules', { timeout: 60_000 }, () => {
     ['core/ to an aliased module named like a Node built-in', CORE, '@/core/path'],
     ['a feature to core/', FEATURE, '@/core/site'],
     ['a feature to browser/', FEATURE, '@/browser/theme'],
-    ['a feature to its own parts', FEATURE, '@/features/home/about/about'],
-    ['a route to a feature', ROUTE, '@/features/home/hero/hero'],
+    ['a feature to its own parts', FEATURE, '@/features/home/components/about/about'],
+    ['a route to a feature', ROUTE, '@/features/home/home-page'],
     ['a core/ test to testing/', TEST_FILE, '@/testing/match-media'],
     ['a core/ test to Node', TEST_FILE, 'node:fs'],
   ])('allows %s', async (_name, file, source) => {

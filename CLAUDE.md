@@ -21,14 +21,28 @@ capabilities: production
 - Headless UI: (not chosen yet)
 - Sign-in: none (no accounts)
 
-## Layout notes (decided 2026-12-21)
+## Layout notes (decided 2026-12-21, updated 2026-12-24)
 
-- `app/` pages keep markup used by one route only, with a co-located `*.module.scss` as the
-  route's styles. Sections reused or large enough to name live in `features/<area>/`.
-- `features/site-shell/` is the chrome from the root layout (nav, footer, brand, theme
-  toggle, theme boot script, route focus, pointer effects, analytics). It is a feature, not
-  `components/`, because the theme toggle needs `browser/theme.ts`.
-- Component folders: `<name>/<name>.tsx` + `<name>.module.scss` + `<name>.test.tsx`.
+- Features follow the code guide (§6 and §7): the route file in `app/` loads, checks and holds
+  the metadata; the page lives in `features/<feature>/<feature>-page.tsx`, with its own
+  `*.module.scss` beside it. One page per feature. This replaces the 2026-12-21 note that kept
+  one-route markup in `app/`.
+- All features follow this shape, so `src/testing/features-not-converted.json` is empty and
+  stays empty.
+- `app/not-found.tsx` keeps its markup and styles in `app/`: it is a short file Next.js requires.
+- `eslint.features.mjs`, `src/testing/feature-rules.test.ts` and `feature-folders.*` check the
+  shape of features. They come from `~/DEV/claude/conventions/feature-rules/`; the one
+  difference is that the main file's stylesheet may sit beside it.
+- `features/site-shell/` is the frame around every page: nav, footer, brand, theme toggle, theme
+  boot script, route focus, hydrated mark, pointer effects, analytics. Its main file,
+  `site-shell-layout.tsx`, holds `<html>`, `<head>` and `<body>`; `app/layout.tsx` keeps the
+  fonts, global styles and metadata. It is a feature, not `components/`, because the theme
+  toggle needs `browser/theme.ts`.
+- `src/components/ui/` is UI that knows nothing about the content (`Headline`, `Icon`,
+  `Reveal`). `src/components/` itself holds only the shared parts that do, listed under
+  Exceptions.
+- Component folders: `<name>/<name>.tsx` + `<name>.module.scss` + `<name>.test.tsx`. A folder's
+  other files are private to it.
 - Static export: response headers live in `vercel.json`; `headers()` in `next.config.ts`
   does not apply to `output: 'export'`.
 
@@ -44,11 +58,14 @@ capabilities: production
   (2026-12-21).
 - UI-10: no i18n dictionaries. A single-language (English) site: text lives in
   `src/core/content/` and in the components (2026-12-21).
+- Code guide §4: `ProjectCard` and `StackChips` know about projects but stay shared in
+  `src/components/` instead of being copied per feature. The same project must look the same
+  on every page, so two copies could only drift apart (2026-12-24).
 - Cache Components (`cacheComponents`) is set to `false` in `next.config.ts`: Next.js does
   not support it with `output: 'export'`, and a static site has nothing to cache per
   request. Revisit if the site leaves static export (2026-12-21).
 - DA-4: the optional `NEXT_PUBLIC_UMAMI_*` build-time overrides are read in
-  `src/features/site-shell/analytics/analytics.tsx`. A static export has no `server/`, and
+  `src/features/site-shell/components/analytics/analytics.tsx`. A static export has no `server/`, and
   these values are public (2026-12-21).
 
 ## Not done yet (needs Adi)

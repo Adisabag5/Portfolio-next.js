@@ -1,0 +1,24 @@
+.detail-body {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: var(--space-8) auto 0;
+}
+
+.detail-section + .detail-section {
+  margin-top: var(--space-7);
+}
+
+.section-heading {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.section-paragraph {
+  margin-top: var(--space-3);
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
