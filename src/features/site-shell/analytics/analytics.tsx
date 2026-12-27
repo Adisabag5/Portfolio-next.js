@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { DEFAULT_UMAMI_SCRIPT_URL } from '@/core/analytics';
 import { SITE_URL } from '@/core/site';
 
 /*
@@ -12,8 +13,7 @@ import { SITE_URL } from '@/core/site';
 const DEFAULT_WEBSITE_ID = '01cfb8d3-98fc-4a55-9e1f-c38362d50e3b';
 
 const UMAMI_WEBSITE_ID = process.env['NEXT_PUBLIC_UMAMI_WEBSITE_ID'] || DEFAULT_WEBSITE_ID;
-const UMAMI_SCRIPT_URL =
-  process.env['NEXT_PUBLIC_UMAMI_SCRIPT_URL'] ?? 'https://cloud.umami.is/script.js';
+const UMAMI_SCRIPT_URL = process.env['NEXT_PUBLIC_UMAMI_SCRIPT_URL'] ?? DEFAULT_UMAMI_SCRIPT_URL;
 /** Only the site's own host reports, so local runs and preview deployments never count. */
 const UMAMI_DOMAINS = process.env['NEXT_PUBLIC_UMAMI_DOMAINS'] ?? new URL(SITE_URL).host;
 

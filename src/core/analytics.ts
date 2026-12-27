@@ -1,7 +1,10 @@
 /**
- * Click events for Umami analytics (https://umami.is). The tracker itself is
- * loaded by <Analytics> in the site shell; this file only describes events.
+ * Script address and click events for Umami analytics (https://umami.is). The tracker itself is
+ * loaded by <Analytics> in the site shell.
  */
+
+/** Umami's tracker script, unless NEXT_PUBLIC_UMAMI_SCRIPT_URL names another one. */
+export const DEFAULT_UMAMI_SCRIPT_URL = 'https://cloud.umami.is/script.js';
 
 export type TrackedEvent = 'cv-download' | 'contact-click' | 'outbound-click' | 'project-link';
 

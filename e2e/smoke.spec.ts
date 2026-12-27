@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, test, UMAMI_SCRIPT } from './fixtures';
+import { ANALYTICS_SCRIPT, expect, test } from './fixtures';
 
 /** Fails the test on any uncaught error or console error (e.g. a hydration mismatch). */
 function watchErrors(page: Page): string[] {
@@ -115,11 +115,11 @@ test('analytics: the tracker is requested, but never reaches Umami (P-01)', asyn
   outside,
 }) => {
   const errors = watchErrors(page);
-  const tracker = page.waitForRequest(UMAMI_SCRIPT);
+  const tracker = page.waitForRequest(ANALYTICS_SCRIPT);
   await page.goto('/');
   await tracker;
-  expect(outside).toContain(UMAMI_SCRIPT);
-  expect(outside.every((url) => url.startsWith('https://cloud.umami.is/'))).toBe(true);
+  expect(outside.expected).toContain(ANALYTICS_SCRIPT);
+  expect(outside.unexpected).toEqual([]);
   expect(errors).toEqual([]);
 });
 
@@ -129,6 +129,11 @@ test('reduced motion: everything shows at once, with no delays and no tilt (P-03
   const errors = watchErrors(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+
+  // The styles apply on the first frame, which can come after the page has loaded.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
 
   // Every animated block, including ones far below the fold that were never
   // scrolled into view, is fully shown with no delay.
