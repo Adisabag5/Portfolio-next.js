@@ -1,0 +1,20 @@
+/** Every glyph the <Icon> component can draw. Lives in core so content data can name icons. */
+export type IconName =
+  | 'download'
+  | 'arrow-right'
+  | 'arrow-left'
+  | 'github'
+  | 'external-link'
+  | 'angular'
+  | 'react'
+  | 'node'
+  | 'nestjs'
+  | 'location'
+  | 'phone'
+  | 'mail'
+  | 'linkedin'
+  | 'gmail'
+  | 'whatsapp'
+  | 'phone-call'
+  | 'sun'
+  | 'moon';

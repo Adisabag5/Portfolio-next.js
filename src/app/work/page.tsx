@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Headline } from '@/components/headline/headline';
 import { Reveal } from '@/components/reveal/reveal';
-import { FACTS, ROLES } from '@/data/experience';
+import { FACTS, ROLES } from '@/core/content/experience';
 import styles from './work.module.scss';
 
 export const metadata: Metadata = { title: 'Work' };
@@ -38,7 +38,7 @@ export default function WorkPage() {
               </div>
 
               <div>
-                <h3 className={styles['role-title']}>{role.title}</h3>
+                <h2 className={styles['role-title']}>{role.title}</h2>
                 <div className={styles['role-company']}>{role.company}</div>
                 <p className={styles['role-about']}>{role.about}</p>
                 <ul className={styles['role-highlights']}>

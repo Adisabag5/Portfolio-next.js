@@ -12,6 +12,7 @@
 }
 
 .work-figure {
+  // Physical sides (UI-8): the figure is decoration pinned to the corner, not text.
   position: absolute;
   right: 60px;
   bottom: 0;
@@ -137,7 +138,7 @@
 
 .role-highlight {
   position: relative;
-  padding-left: var(--space-4);
+  padding-inline-start: var(--space-4);
   font-size: 14.5px;
   line-height: 1.7;
   color: var(--ink-2);
@@ -146,7 +147,7 @@
     content: '';
     position: absolute;
     top: 10px;
-    left: 2px;
+    inset-inline-start: 2px;
     width: 6px;
     height: 6px;
     border-radius: 50%;

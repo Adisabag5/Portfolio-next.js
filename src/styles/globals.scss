@@ -1,0 +1,485 @@
+@use './tokens';
+
+// Registered so title gradients can animate smoothly (see <Headline>).
+@property --hl-mix {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+@property --hl-mid-at {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: 84px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 470;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Film grain over everything: warms flat colour and gives the light theme texture.
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  filter: invert(var(--grain-invert, 0));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-stretch: 108%;
+  text-wrap: balance;
+}
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 42% at 50% -4%, var(--pool-lav) 0%, transparent 62%),
+    radial-gradient(40% 38% at 92% 16%, var(--pool-mint) 0%, transparent 60%),
+    radial-gradient(44% 40% at 4% 62%, var(--pool-blue) 0%, transparent 62%),
+    radial-gradient(38% 34% at 88% 88%, var(--glow-mint) 0%, transparent 60%), var(--bg);
+
+  // Two slow aurora blobs drifting behind the content.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 72vmax;
+    height: 72vmax;
+    border-radius: 50%;
+    will-change: transform;
+  }
+
+  // Physical sides (UI-8): background light, not reading order.
+  &::before {
+    top: -30vmax;
+    left: -18vmax;
+    background: radial-gradient(closest-side, var(--aurora-a), transparent 72%);
+    animation: drift-a 32s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    right: -22vmax;
+    bottom: -34vmax;
+    background:
+      radial-gradient(closest-side at 40% 40%, var(--aurora-c), transparent 70%),
+      radial-gradient(closest-side at 70% 60%, var(--aurora-b), transparent 72%);
+    animation: drift-b 38s ease-in-out infinite alternate;
+  }
+}
+
+// Ambient light that follows the cursor (positioned by <PointerEffects>).
+.app-light {
+  // Physical sides (UI-8): positioned in viewport pixels by <PointerEffects>.
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--cursor-glow), transparent 100%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+  // Centered on the cursor: <PointerEffects> sets --light-x / --light-y (P-04).
+  transform: translate3d(calc(var(--light-x, 0px) - 340px), calc(var(--light-y, 0px) - 340px), 0);
+
+  &.is-on {
+    opacity: 1;
+  }
+}
+
+// Reading progress along the top edge, driven by scroll where supported.
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: var(--grad-flash);
+    transform-origin: 0 50%;
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  // Physical left (UI-8): centred with translate(-50%), the same in either direction.
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -120%);
+  z-index: 100;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.18s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+}
+
+.ds-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  &::before,
+  &::after {
+    content: '';
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--grad-flash);
+    background-size: 300% 100%;
+    animation: eyebrow-bar 6s linear infinite;
+  }
+
+  // The trailing bar only shows in centred layouts, so the label stays balanced.
+  &::after {
+    display: none;
+  }
+}
+
+.ds-eyebrow-center::after {
+  display: block;
+}
+
+.ds-label {
+  font-family: var(--display);
+  font-stretch: 115%;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.btn-grad {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+  background: var(--grad);
+  color: var(--on-grad);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 11px 20px;
+  cursor: pointer;
+  box-shadow:
+    var(--shadow-glow),
+    inset 0 1px 0 rgb(255 255 255 / 22%);
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease-spring),
+    box-shadow 0.3s ease;
+
+  // A sheen that sweeps across on hover.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 38%) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.75s var(--ease-out);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 34px -12px rgb(45 92 76 / 60%),
+      inset 0 1px 0 rgb(255 255 255 / 22%);
+
+    &::after {
+      transform: translateX(120%);
+    }
+  }
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--glass-tile-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 10px 19px;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.3s var(--ease-spring),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--lav-deep);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.tag {
+  font-family: var(--display);
+  font-stretch: 115%;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+}
+
+// Cursor spotlight: a soft light inside the element and a lit edge near the pointer.
+// <PointerEffects> feeds --mx / --my.
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  &::after {
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      var(--spot),
+      transparent 65%
+    );
+  }
+
+  &::before {
+    padding: 1px;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 0%),
+      var(--spot-edge),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  &:hover::before,
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+// Children rise in one after another once their <Reveal> is visible.
+[data-stagger] > * {
+  animation: rise 1s var(--ease-reveal) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+}
+
+@for $n from 1 through 32 {
+  [data-stagger] > :nth-child(#{$n}) {
+    --i: #{$n - 1};
+  }
+}
+
+.js [data-reveal]:not(.is-visible) [data-stagger] > * {
+  animation-play-state: paused;
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 1.1s var(--ease-reveal);
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    // No waiting either (P-03): staggered children and headline lines would
+    // otherwise sit hidden through their delays, or stay paused on their
+    // hidden first frame until scrolled into view.
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    animation-play-state: running !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(18vmax, 14vmax) rotate(40deg) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-16vmax, -12vmax) rotate(-30deg) scale(0.9);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes eyebrow-bar {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+    scale: 0.97;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}

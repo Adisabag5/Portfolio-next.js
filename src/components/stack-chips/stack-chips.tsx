@@ -1,4 +1,4 @@
-import { logoFor } from '@/data/projects';
+import { logoFor } from '@/core/content/projects';
 import styles from './stack-chips.module.scss';
 
 interface StackChipsProps {

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { Headline } from '@/components/headline/headline';
-import { Icon, type IconName } from '@/components/icon/icon';
+import { Icon } from '@/components/icon/icon';
 import { Reveal } from '@/components/reveal/reveal';
-import { PROFILE } from '@/data/profile';
-import { track } from '@/lib/analytics';
+import { PROFILE } from '@/core/content/profile';
+import { track } from '@/core/analytics';
+import type { IconName } from '@/core/icon-name';
 import styles from './contact.module.scss';
 
 export const metadata: Metadata = { title: 'Contact' };
