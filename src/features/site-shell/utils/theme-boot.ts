@@ -7,7 +7,7 @@ import {
 } from '@/core/theme';
 
 /**
- * Runs before first paint (inlined in the document head by the root layout) so
+ * Runs before first paint (inlined in the document head by <SiteShellLayout>) so
  * there is no theme flash. This module only builds the text of the script, on the
  * server, so it belongs to the site shell and not to the client-only browser/
  * (P-05, P-08). The script picks the theme with the very same parseTheme / resolveTheme the

@@ -4,7 +4,7 @@ export type Theme = 'light' | 'dark';
 export const THEME_STORAGE_KEY = 'theme';
 export const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-/** Set on <html> by <PointerEffects> (mounted in the root layout) once the app has hydrated. */
+/** Set on <html> by <HydratedMark> (in the site shell) once the app has hydrated. */
 export const HYDRATED_ATTR = 'data-hydrated';
 
 /** A stored value counts only if it is a theme; anything else means "follow the OS". */

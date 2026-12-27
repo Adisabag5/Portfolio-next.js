@@ -46,7 +46,7 @@ focus and pointer effects.
 Privacy-friendly visit and click tracking with [Umami](https://umami.is): no cookies,
 no personal data, Do Not Track respected, so no consent banner. The Umami Cloud
 site is `adisabag.vercel.app`, and its Website ID is in
-`src/features/site-shell/analytics/analytics.tsx` (it is public, since it ships in every
+`src/features/site-shell/components/analytics/analytics.tsx` (it is public, since it ships in every
 page). See `.env.example` for overrides.
 
 Only the address in `src/core/site.ts` reports, so local runs and preview deployments

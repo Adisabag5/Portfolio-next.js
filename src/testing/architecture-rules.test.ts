@@ -57,9 +57,9 @@ describe('architecture lint rules', { timeout: 60_000 }, () => {
   });
 
   it.each([
-    ['a feature', 'another feature', FEATURE, '@/features/site-shell/brand/brand'],
+    ['a feature', 'another feature', FEATURE, '@/features/site-shell/components/brand/brand'],
     ['components/', 'browser/', SHARED, '@/browser/theme'],
-    ['components/', 'a feature', SHARED, '@/features/site-shell/brand/brand'],
+    ['components/', 'a feature', SHARED, '@/features/site-shell/components/brand/brand'],
     ['core/', 'browser/', CORE, '@/browser/theme'],
     ['core/', 'components/', CORE, '@/components/icon/icon'],
   ])('%s may not import %s', async (_from, _to, file, source) => {

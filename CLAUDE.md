@@ -60,7 +60,7 @@ capabilities: production
   not support it with `output: 'export'`, and a static site has nothing to cache per
   request. Revisit if the site leaves static export (2026-12-21).
 - DA-4: the optional `NEXT_PUBLIC_UMAMI_*` build-time overrides are read in
-  `src/features/site-shell/analytics/analytics.tsx`. A static export has no `server/`, and
+  `src/features/site-shell/components/analytics/analytics.tsx`. A static export has no `server/`, and
   these values are public (2026-12-21).
 
 ## Not done yet (needs Adi)

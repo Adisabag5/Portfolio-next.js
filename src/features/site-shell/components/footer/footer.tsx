@@ -1,14 +1,9 @@
 import Link from 'next/link';
-import { Brand } from '@/features/site-shell/brand/brand';
+import { Brand } from '@/features/site-shell/components/brand/brand';
 import { PROFILE } from '@/core/content/profile';
 import { track } from '@/core/analytics';
+import { PAGE_LINKS } from '@/features/site-shell/utils/page-links';
 import styles from './footer.module.scss';
-
-const PAGE_LINKS = [
-  { label: 'Work', path: '/work' },
-  { label: 'Projects', path: '/projects' },
-  { label: 'Contact', path: '/contact' },
-] as const;
 
 export function Footer() {
   return (

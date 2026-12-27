@@ -2,26 +2,20 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Brand } from '@/features/site-shell/brand/brand';
+import { Brand } from '@/features/site-shell/components/brand/brand';
 import { Icon } from '@/components/icon/icon';
-import { ThemeToggle } from '@/features/site-shell/theme-toggle/theme-toggle';
+import { ThemeToggle } from '@/features/site-shell/components/theme-toggle/theme-toggle';
 import { PROFILE } from '@/core/content/profile';
 import { useScrolled } from './use-scrolled';
 import { track } from '@/core/analytics';
+import { PAGE_LINKS, type PageLink } from '@/features/site-shell/utils/page-links';
 import styles from './site-nav.module.scss';
 
-interface NavLink {
-  readonly label: string;
-  readonly path: string;
+interface NavLink extends PageLink {
   readonly exact?: boolean;
 }
 
-const NAV_LINKS: readonly NavLink[] = [
-  { label: 'Home', path: '/', exact: true },
-  { label: 'Work', path: '/work' },
-  { label: 'Projects', path: '/projects' },
-  { label: 'Contact', path: '/contact' },
-];
+const NAV_LINKS: readonly NavLink[] = [{ label: 'Home', path: '/', exact: true }, ...PAGE_LINKS];
 
 function isActive(pathname: string, link: NavLink): boolean {
   return link.exact
