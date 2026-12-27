@@ -8,9 +8,9 @@ import { Footer } from '@/features/site-shell/footer/footer';
 import { PointerEffects } from '@/features/site-shell/pointer-effects/pointer-effects';
 import { RouteFocus } from '@/features/site-shell/route-focus/route-focus';
 import { SiteNav } from '@/features/site-shell/site-nav/site-nav';
+import { themeBootScript } from '@/features/site-shell/theme-boot';
 import { PROFILE } from '@/core/content/profile';
 import { SITE_URL } from '@/core/site';
-import { themeBootScript } from '@/browser/theme-boot';
 
 const HOME_TITLE = `${PROFILE.name} — ${PROFILE.title}`;
 

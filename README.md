@@ -26,11 +26,11 @@ Playwright tests on every pull request and push to `main`.
 - `src/app/` — routes: `/`, `/work`, `/projects`, `/projects/[slug]`, `/contact`, 404. A
   page's own styles sit next to it.
 - `src/features/home/`, `src/features/projects/` — sections of those pages.
-- `src/features/site-shell/` — nav, footer, theme toggle, analytics and the other parts of
-  the root layout.
+- `src/features/site-shell/` — nav, footer, theme toggle, theme boot script (sets the theme
+  before the first paint), analytics and the other parts of the root layout.
 - `src/components/<name>/` — UI shared by several pages (`<name>.tsx` +
   `<name>.module.scss`, plus a test where there is logic).
-- `src/core/` — pure TypeScript: content, theme rules and boot script, `track()`, site URL.
+- `src/core/` — pure TypeScript: content, theme rules, `track()`, site URL.
 - `src/browser/theme.ts` — the theme store (localStorage + OS setting), browser only.
 - `src/styles/_tokens.scss` — every colour, space, radius and shadow, light and dark;
   `src/styles/globals.scss` — global styles, imported by the root layout.

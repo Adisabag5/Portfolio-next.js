@@ -26,8 +26,8 @@ capabilities: production
 - `app/` pages keep markup used by one route only, with a co-located `*.module.scss` as the
   route's styles. Sections reused or large enough to name live in `features/<area>/`.
 - `features/site-shell/` is the chrome from the root layout (nav, footer, brand, theme
-  toggle, route focus, pointer effects, analytics). It is a feature, not `components/`,
-  because the theme toggle needs `browser/theme.ts`.
+  toggle, theme boot script, route focus, pointer effects, analytics). It is a feature, not
+  `components/`, because the theme toggle needs `browser/theme.ts`.
 - Component folders: `<name>/<name>.tsx` + `<name>.module.scss` + `<name>.test.tsx`.
 - Static export: response headers live in `vercel.json`; `headers()` in `next.config.ts`
   does not apply to `output: 'export'`.

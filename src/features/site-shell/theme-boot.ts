@@ -8,8 +8,9 @@ import {
 
 /**
  * Runs before first paint (inlined in the document head by the root layout) so
- * there is no theme flash. It is a browser script, so it lives in browser/
- * (P-05). It picks the theme with the very same parseTheme / resolveTheme the
+ * there is no theme flash. This module only builds the text of the script, on the
+ * server, so it belongs to the site shell and not to the client-only browser/
+ * (P-05, P-08). The script picks the theme with the very same parseTheme / resolveTheme the
  * app uses: their source is inlined (they are pure and import nothing), so the
  * rules can't drift apart. Built once, when the static pages are rendered.
  */
