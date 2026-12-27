@@ -1,3 +1,11 @@
+import path from 'node:path';
+
+// The path of `file` inside `dir`, always with forward slashes: Windows returns
+// backslashes. A test passes path.win32 to check that on any system.
+export function pathInside(dir: string, file: string, system = path): string {
+  return system.relative(dir, file).replaceAll('\\', '/');
+}
+
 // The shape of a feature folder (code guide, practice 7). `files` are the
 // paths inside the feature; tests may sit beside any file. Returns what is wrong.
 export function featureFolderProblems(feature: string, files: readonly string[]): string[] {

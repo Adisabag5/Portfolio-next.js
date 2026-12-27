@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { featureFolderProblems } from './feature-folders';
+import { featureFolderProblems, pathInside } from './feature-folders';
 import notConverted from './features-not-converted.json';
 
 const NOT_CONVERTED: readonly string[] = notConverted;
@@ -16,7 +16,7 @@ function filesOf(feature: string): string[] {
   const dir = path.join(root, feature);
   return readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
-    .map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)));
+    .map((entry) => pathInside(dir, path.join(entry.parentPath, entry.name)));
 }
 
 const GOOD = [
@@ -49,6 +49,13 @@ describe('feature folders', () => {
 
   it('accepts a good feature', () => {
     expect(featureFolderProblems('menu', GOOD)).toEqual([]);
+  });
+
+  it('accepts a good feature on Windows', () => {
+    const dir = 'C:\\site\\src\\features\\menu';
+    const files = GOOD.map((file) => pathInside(dir, path.win32.join(dir, file), path.win32));
+    expect(files).toContain('components/dish-card/dish-card.tsx');
+    expect(featureFolderProblems('menu', files)).toEqual([]);
   });
 
   it.each([

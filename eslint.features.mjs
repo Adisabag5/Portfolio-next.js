@@ -23,10 +23,6 @@ const ACTION_OUTSIDE_HOOK = {
   message:
     'Only hooks (use-*.ts) call server actions; a component shows and reports, a util only helps.',
 };
-const LOADED_ACTION = {
-  selector: 'ImportExpression[source.value=/(^\\.|\\/)\\/?actions(\\.[jt]s)?$/]',
-  message: ACTION_OUTSIDE_HOOK.message,
-};
 const HOOKS = ['src/features/*/{hooks,forms}/**/use-*.ts'];
 const STATE_IN_FORM = {
   group: ['react'],
@@ -34,10 +30,18 @@ const STATE_IN_FORM = {
   message: "A form component holds no state: put it in the form's hook.",
 };
 
+// The same pattern for `import('…')`, which no-restricted-imports doesn't check.
+// Same flags as that rule uses. `import('…').SomeType` is a type, so it stays allowed.
+const whenLoaded = ({ regex, message }) => ({
+  selector: `ImportExpression[source.value=/${regex.replaceAll('/', '\\/')}/iu]`,
+  message,
+});
+
 // The typescript-eslint version of the rule, so these patterns don't replace
 // the no-restricted-imports blocks in eslint.config.mjs.
 const forbid = (...patterns) => ({
   '@typescript-eslint/no-restricted-imports': ['error', { patterns }],
+  'no-restricted-syntax': ['error', ...patterns.filter((p) => p.regex).map(whenLoaded)],
 });
 const ignores = [...TESTS, ...NOT_CONVERTED.map((name) => `src/features/${name}/**`)];
 
@@ -50,10 +54,7 @@ export const featureRules = [
   {
     files: ['src/features/**/*.{ts,tsx}'],
     ignores: [...ignores, ...HOOKS],
-    rules: {
-      ...forbid(PRIVATE_PART, ACTION_OUTSIDE_HOOK),
-      'no-restricted-syntax': ['error', LOADED_ACTION],
-    },
+    rules: forbid(PRIVATE_PART, ACTION_OUTSIDE_HOOK),
   },
   {
     files: ['src/features/*/forms/**/*.tsx'],
