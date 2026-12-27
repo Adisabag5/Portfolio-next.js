@@ -23,15 +23,16 @@ Playwright tests on every pull request and push to `main`.
 - `src/core/content/` — all content: `profile.ts`, `experience.ts`, `projects.ts`,
   `toolbox.ts`. Updating the CV means editing these files and replacing
   `public/Adi-Sabag-CV.pdf`.
-- `src/app/` — routes: `/`, `/work`, `/projects`, `/projects/[slug]`, `/contact`, 404. The
-  pages of `/work`, `/projects` and `/contact` are still here, with their styles.
-- `src/features/project-detail/` — the page of one project: `project-detail-page.tsx` arranges
-  the parts in `components/`.
-- `src/features/home/`, `src/features/projects/` — sections of those pages.
-- `src/features/site-shell/` — nav, footer, theme toggle, theme boot script (sets the theme
-  before the first paint), analytics and the other parts of the root layout.
-- `src/components/<name>/` — UI shared by several pages (`<name>.tsx` +
-  `<name>.module.scss`, plus a test where there is logic).
+- `src/app/` — routes: `/`, `/work`, `/projects`, `/projects/[slug]`, `/contact`, 404. A route
+  loads, checks and holds the metadata; its page lives in a feature.
+- `src/features/<feature>/` — one page each: `home`, `work`, `projects`, `project-detail`,
+  `contact`. `<feature>-page.tsx` arranges the parts in `components/`, and each part owns its
+  styles.
+- `src/features/site-shell/` — the frame around every page: nav, footer, theme toggle, theme
+  boot script (sets the theme before the first paint) and analytics. `site-shell-layout.tsx`
+  is its main file.
+- `src/components/ui/` — UI that knows nothing about the content: `headline`, `icon`, `reveal`.
+- `src/components/` — `project-card` and `stack-chips`, shared by the home and projects pages.
 - `src/core/` — pure TypeScript: content, theme rules, `track()`, site URL.
 - `src/browser/theme.ts` — the theme store (localStorage + OS setting), browser only.
 - `src/styles/_tokens.scss` — every colour, space, radius and shadow, light and dark;
@@ -39,7 +40,7 @@ Playwright tests on every pull request and push to `main`.
 - `e2e/` — Playwright tests. `vercel.json` — security and cache headers.
 
 Pages are Server Components. The client islands are the nav, theme toggle, reveal, route
-focus and pointer effects.
+focus, hydrated mark and pointer effects.
 
 ## Analytics
 

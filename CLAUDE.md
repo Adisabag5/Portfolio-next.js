@@ -27,15 +27,20 @@ capabilities: production
   the metadata; the page lives in `features/<feature>/<feature>-page.tsx`, with its own
   `*.module.scss` beside it. One page per feature. This replaces the 2026-12-21 note that kept
   one-route markup in `app/`.
-- Features not moved yet are in `src/testing/features-not-converted.json`; the list only gets
-  shorter. The pages of `/work`, `/contact` and `/projects` are still in `app/`.
+- All features follow this shape, so `src/testing/features-not-converted.json` is empty and
+  stays empty.
 - `app/not-found.tsx` keeps its markup and styles in `app/`: it is a short file Next.js requires.
 - `eslint.features.mjs`, `src/testing/feature-rules.test.ts` and `feature-folders.*` check the
   shape of features. They come from `~/DEV/claude/conventions/feature-rules/`; the one
   difference is that the main file's stylesheet may sit beside it.
-- `features/site-shell/` is the chrome from the root layout (nav, footer, brand, theme
-  toggle, theme boot script, route focus, pointer effects, analytics). It is a feature, not
-  `components/`, because the theme toggle needs `browser/theme.ts`.
+- `features/site-shell/` is the frame around every page: nav, footer, brand, theme toggle, theme
+  boot script, route focus, hydrated mark, pointer effects, analytics. Its main file,
+  `site-shell-layout.tsx`, holds `<html>`, `<head>` and `<body>`; `app/layout.tsx` keeps the
+  fonts, global styles and metadata. It is a feature, not `components/`, because the theme
+  toggle needs `browser/theme.ts`.
+- `src/components/ui/` is UI that knows nothing about the content (`Headline`, `Icon`,
+  `Reveal`). `src/components/` itself holds only the shared parts that do, listed under
+  Exceptions.
 - Component folders: `<name>/<name>.tsx` + `<name>.module.scss` + `<name>.test.tsx`. A folder's
   other files are private to it.
 - Static export: response headers live in `vercel.json`; `headers()` in `next.config.ts`
