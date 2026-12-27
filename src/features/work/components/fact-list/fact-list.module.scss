@@ -1,0 +1,28 @@
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 620px;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.fact-value {
+  margin-top: var(--space-2);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.fact-detail {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+@media (width <= 720px) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
